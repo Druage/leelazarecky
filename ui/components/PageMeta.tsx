@@ -11,7 +11,7 @@ interface Props {
     description: string;
     // Path on this site, e.g. "/project/phoenix".
     path: string;
-    // Path of an image in public/, e.g. "/profile.jpg".
+    // Path of an image in public/, e.g. "/profile-square.jpg".
     image: string;
 }
 
