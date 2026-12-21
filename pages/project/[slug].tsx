@@ -1,4 +1,6 @@
 import Image from "next/image"
+import Link from "next/link";
+import clsx from "clsx";
 import type {GetStaticPaths, GetStaticProps} from "next";
 import type {ReactNode} from "react";
 import {PROJECTS} from "../../ui/data/data";
@@ -14,6 +16,25 @@ interface Props {
     slug: string;
 }
 
+// A screenshot printed and taped to the wall, tilted a little one way or the other.
+function Screenshot({image, tilt, priority = false}: { image: ProjectImage; tilt: string; priority?: boolean }) {
+    return (
+        <figure className={clsx("relative motion-reduce:rotate-0", tilt)}>
+            <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-2" aria-hidden="true"/>
+            <div className="sticker-card p-2 md:p-3">
+                <Image
+                    className="aspect-[1310/873] w-full rounded-lg bg-zinc-50 object-contain"
+                    src={image.src}
+                    alt={image.alt}
+                    width={1310}
+                    height={873}
+                    priority={priority}
+                />
+            </div>
+        </figure>
+    )
+}
+
 function Layout({children, projectName, description, image, altImages, slug}: Props) {
     const src = image?.src;
     return (
@@ -24,124 +45,32 @@ function Layout({children, projectName, description, image, altImages, slug}: Pr
                 path={`/project/${slug}`}
                 image={src ?? "/profile-square.jpg"}
             />
-            <section className={"p-12 max-w-[1300px] m-auto"}>
+            <section className={"m-auto max-w-[1300px] px-6 py-12 md:px-12"}>
 
-                <div className="relative py-16 bg-white overflow-hidden">
-                    <div className="hidden lg:block lg:absolute lg:inset-y-0 lg:h-full lg:w-full">
-                        <div className="relative h-full text-lg max-w-prose mx-auto" aria-hidden="true">
-                            <svg
-                                className="absolute top-12 left-full transform translate-x-32"
-                                width={404}
-                                height={384}
-                                fill="none"
-                                viewBox="0 0 404 384"
-                            >
-                                <defs>
-                                    <pattern
-                                        id="74b3fd99-0a6f-4271-bef2-e80eeafdf357"
-                                        x={0}
-                                        y={0}
-                                        width={20}
-                                        height={20}
-                                        patternUnits="userSpaceOnUse"
-                                    >
-                                        <rect x={0} y={0} width={4} height={4} className="text-gray-200"
-                                              fill="currentColor"/>
-                                    </pattern>
-                                </defs>
-                                <rect width={404} height={384} fill="url(#74b3fd99-0a6f-4271-bef2-e80eeafdf357)"/>
-                            </svg>
-                            <svg
-                                className="absolute top-1/2 right-full transform -translate-y-1/2 -translate-x-32"
-                                width={404}
-                                height={384}
-                                fill="none"
-                                viewBox="0 0 404 384"
-                            >
-                                <defs>
-                                    <pattern
-                                        id="f210dbf6-a58d-4871-961e-36d5016a0f49"
-                                        x={0}
-                                        y={0}
-                                        width={20}
-                                        height={20}
-                                        patternUnits="userSpaceOnUse"
-                                    >
-                                        <rect x={0} y={0} width={4} height={4} className="text-gray-200"
-                                              fill="currentColor"/>
-                                    </pattern>
-                                </defs>
-                                <rect width={404} height={384} fill="url(#f210dbf6-a58d-4871-961e-36d5016a0f49)"/>
-                            </svg>
-                            <svg
-                                className="absolute bottom-12 left-full transform translate-x-32"
-                                width={404}
-                                height={384}
-                                fill="none"
-                                viewBox="0 0 404 384"
-                            >
-                                <defs>
-                                    <pattern
-                                        id="d3eb07ae-5182-43e6-857d-35c643af9034"
-                                        x={0}
-                                        y={0}
-                                        width={20}
-                                        height={20}
-                                        patternUnits="userSpaceOnUse"
-                                    >
-                                        <rect x={0} y={0} width={4} height={4} className="text-gray-200"
-                                              fill="currentColor"/>
-                                    </pattern>
-                                </defs>
-                                <rect width={404} height={384} fill="url(#d3eb07ae-5182-43e6-857d-35c643af9034)"/>
-                            </svg>
-                        </div>
-                    </div>
-                    <div className="relative px-4 sm:px-6 lg:px-8">
-                        <div className="text-lg max-w-prose mx-auto">
-                            <h1>
-            <span className="block text-base text-center text-gray-600 font-semibold tracking-wide uppercase">
-              Project
-            </span>
-                                <span
-                                    className="mt-2 block text-3xl text-center leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
-              {projectName}
-            </span>
-                            </h1>
-                            <p className="mt-8 text-xl text-gray-500 leading-8">
-                                <b>{projectName}</b> {description}
-                            </p>
-                        </div>
-                        <div className="mt-6 prose prose-indigo prose-lg text-gray-500 mx-auto">
-                            {image && <figure>
-                                <Image
-                                    className="aspect-[1310/873] w-full rounded-lg object-contain"
-                                    src={image.src}
-                                    alt={image.alt}
-                                    width={1310}
-                                    height={873}
-                                    priority={true}
-                                />
-                                {/*<figcaption>Depicted is the main application screen when starting the application with no*/}
-                                {/*    games imported*/}
-                                {/*</figcaption>*/}
-                            </figure>}
+                <Link href={"/#project-highlights"}
+                      className={"inline-block -rotate-2 rounded-md border-2 border-ink bg-white px-3 py-1 font-display text-sm text-ink shadow-hard transition hover:-translate-y-0.5 hover:bg-sticker-yellow motion-reduce:transform-none"}>
+                    ← Back to Lee&apos;s site
+                </Link>
 
-                            {altImages && altImages.map(it => <figure key={it.src}>
-                                <Image
-                                    className="aspect-[1310/873] w-full rounded-lg object-contain"
-                                    src={it.src}
-                                    alt={it.alt}
-                                    width={1310}
-                                    height={873}
-                                />
-                                {/*<figcaption>Depicted is the main application screen when starting the application with no*/}
-                                {/*    games imported*/}
-                                {/*</figcaption>*/}
-                            </figure>)}
+                <div className="mx-auto max-w-3xl py-16">
+                    <h1 className={"text-center"}>
+                        <span className="block -rotate-2 font-marker text-2xl text-marker-pink">
+                            Project
+                        </span>
+                        <span className="mt-3 block font-display text-3xl leading-tight text-ink sm:text-5xl">
+                            {projectName}
+                        </span>
+                    </h1>
+                    <p className="mt-10 text-lg leading-8 text-zinc-700 md:text-xl">
+                        <b className={"marker-highlight text-ink"}>{projectName}</b> {description}
+                    </p>
 
+                    <div className="mt-14 space-y-16">
+                        {image && <Screenshot image={image} tilt={"-rotate-1"} priority={true}/>}
 
-                        </div>
+                        {altImages && altImages.map((it, i) =>
+                            <Screenshot key={it.src} image={it} tilt={i % 2 === 0 ? "rotate-1" : "-rotate-1"}/>
+                        )}
                     </div>
                 </div>
 

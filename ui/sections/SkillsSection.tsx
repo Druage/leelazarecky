@@ -1,6 +1,10 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCloud, faDesktop, faServer, faToolbox, type IconDefinition } from "@fortawesome/free-solid-svg-icons";
+import clsx from "clsx";
 import SectionLayout from "../layouts/SectionLayout";
+
+// Background of each group's icon sticker, in turn.
+const GROUP_COLORS = ["bg-sticker-yellow", "bg-sticker-mint", "bg-sticker-pink", "bg-sticker-blue"];
 
 // Keep in step with the Skills section of the résumé (public/LeeLazarecky_Resume.pdf).
 const SKILL_GROUPS: { name: string; icon: IconDefinition; skills: string[] }[] = [
@@ -34,25 +38,28 @@ export default function SkillsSection() {
         <SectionLayout id={"skills"} mode={"light"}>
             <div className="mx-auto w-full max-w-7xl px-6 pt-24 lg:px-8">
                 <div className="mx-auto max-w-2xl lg:max-w-4xl">
-                    <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                    <h2 className="sticker-title">
                         Skills
                     </h2>
-                    <p className="mt-2 text-lg leading-8 text-gray-600">
+                    <p className="mt-6 font-marker text-lg text-zinc-700 sm:text-xl">
                         The languages, frameworks and tools I work with day to day.
                     </p>
-                    <div className="mt-10 grid gap-6 sm:grid-cols-2">
-                        {SKILL_GROUPS.map(group => (
-                            <section key={group.name} className="rounded-2xl border border-zinc-200 p-6">
-                                <h3 className="flex items-center gap-3 text-sm font-semibold text-zinc-800">
-                                    <span className="flex h-8 w-8 flex-none items-center justify-center rounded-lg bg-zinc-100 text-zinc-500">
-                                        <FontAwesomeIcon icon={group.icon} className="h-3.5 w-3.5" aria-hidden="true" />
+                    <div className="mt-10 grid gap-8 sm:grid-cols-2">
+                        {SKILL_GROUPS.map((group, i) => (
+                            <section key={group.name}
+                                     className={clsx("sticker-card p-6 motion-reduce:rotate-0",
+                                         i % 2 === 0 ? "-rotate-[0.8deg]" : "rotate-[0.8deg]")}>
+                                <h3 className="flex items-center gap-3 font-display text-lg text-ink">
+                                    <span className={clsx(
+                                        "flex h-9 w-9 flex-none items-center justify-center rounded-lg border-2 border-ink text-ink shadow-hard-sm",
+                                        GROUP_COLORS[i % GROUP_COLORS.length])}>
+                                        <FontAwesomeIcon icon={group.icon} className="h-4 w-4" aria-hidden="true" />
                                     </span>
                                     {group.name}
                                 </h3>
-                                <ul className="mt-5 flex flex-wrap gap-2">
+                                <ul className="sticker-cycle mt-5 flex flex-wrap gap-2.5">
                                     {group.skills.map(skill => (
-                                        <li key={skill}
-                                            className="rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-medium text-zinc-700">
+                                        <li key={skill} className="sticker-chip">
                                             {skill}
                                         </li>
                                     ))}
