@@ -9,10 +9,6 @@ import imageMlcPortal from "../../public/mlc-portal.png";
 
 import Image from "next/image";
 import Link from "next/link";
-import clsx from "clsx";
-
-// Background of each project's tech-stack sticker, in turn.
-const CHIP_COLORS = ["bg-sticker-yellow", "bg-sticker-mint", "bg-sticker-rose", "bg-sticker-orange", "bg-white"];
 
 const projects = [
   {
@@ -119,49 +115,37 @@ function projectHref(project: (typeof projects)[number]): string {
 export default function OpenSourceProjectsSection() {
   return (
     <SectionLayout id={"project-highlights"} heading={""} mode={"light"}>
-      <div className="pt-24 sm:pt-32">
+      <div className="bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <div className="mx-auto max-w-2xl lg:max-w-4xl">
-            <h2 className="sticker-title">
+            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
               Project Highlights
             </h2>
-            <p className="mt-6 font-marker text-lg text-zinc-700 sm:text-xl">
+            <p className="mt-2 text-lg leading-8 text-gray-600">
               A few prominent projects that I am proud to have been a part of.
             </p>
-            <div className="mt-16 space-y-20 lg:mt-20 lg:space-y-24">
-              {projects.map((project, i) => {
+            <div className="mt-16 space-y-20 lg:mt-20 lg:space-y-20">
+              {projects.map((project) => {
                 const href = projectHref(project);
-                // Each screenshot is a print taped to the wall, tilted one way then the other.
                 const image = (
                   <>
-                    <span className="tape -top-3 left-1/2 -translate-x-1/2 -rotate-3" aria-hidden="true" />
-                    <span className="sticker-card absolute inset-0 overflow-hidden p-2">
-                      <span className="relative block h-full w-full overflow-hidden rounded-lg bg-zinc-50">
-                        <Image
-                          fill
-                          sizes="(min-width: 1024px) 256px, 224px"
-                          src={project.imageUrl}
-                          alt={project.imageAlt}
-                          className="object-cover"
-                        />
-                      </span>
-                    </span>
+                    <Image
+                      fill
+                      sizes="(min-width: 1024px) 256px, 224px"
+                      src={project.imageUrl}
+                      alt={project.imageAlt}
+                      className="absolute inset-0 h-full w-full rounded-2xl bg-gray-50 object-cover"
+                    />
+                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
                   </>
                 );
-                const imageClass = clsx(
-                  "relative block aspect-square w-56 transition motion-reduce:rotate-0 lg:w-64 lg:shrink-0",
-                  i % 2 === 0 ? "-rotate-2" : "rotate-2",
-                  href && "hover:-translate-y-1 hover:rotate-0 motion-reduce:transform-none",
-                );
-                const chipClass = clsx(
-                  "sticker-chip relative z-10 inline-block",
-                  CHIP_COLORS[i % CHIP_COLORS.length],
-                );
+                const imageClass = "relative block aspect-square w-56 lg:w-64 lg:shrink-0";
+                const chipClass = "relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600";
 
                 return (
                 <article
                   key={project.title}
-                  className="relative isolate flex flex-col gap-10 lg:flex-row"
+                  className="relative isolate flex flex-col gap-8 lg:flex-row"
                 >
                   {href ? (
                     <Link href={href} className={imageClass} tabIndex={-1} aria-hidden="true">
@@ -177,7 +161,7 @@ export default function OpenSourceProjectsSection() {
                           href={project.category.href}
                           target={"_blank"}
                           rel={"noreferrer"}
-                          className={clsx(chipClass, "hover:underline")}
+                          className={`${chipClass} hover:bg-gray-100`}
                         >
                           {project.category.title}
                         </a>
@@ -186,31 +170,37 @@ export default function OpenSourceProjectsSection() {
                       )}
                     </div>
                     <div className="group relative max-w-xl">
-                      <h3 className="mt-4 font-display text-xl leading-7 text-ink">
+                      <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900">
                         {href ? (
-                          <Link href={href} className="decoration-sticker-pink decoration-[3px] underline-offset-4 hover:underline">
+                          <Link href={href} className="hover:text-gray-600">
                             {project.title}
                           </Link>
                         ) : (
                           project.title
                         )}
                       </h3>
-                      <p className="mt-4 text-sm leading-6 text-zinc-700">
+                      <p className="mt-5 text-sm leading-6 text-gray-600">
                         {project.description}
                       </p>
                     </div>
-                    {project.project && project.project.href && (
-                      <div className="mt-6 flex border-t-2 border-dashed border-ink/20 pt-6">
-                        <a
-                          href={project.project.href}
-                          target={"_blank"}
-                          rel={"noreferrer"}
-                          className="inline-block -rotate-1 rounded-md border-2 border-ink bg-white px-3 py-1 font-display text-sm text-ink shadow-hard transition hover:-translate-y-0.5 hover:bg-sticker-yellow motion-reduce:transform-none"
-                        >
-                          View the code →
-                        </a>
+                    <div className="mt-6 flex border-t border-gray-900/5 pt-6">
+                      <div className="relative flex items-center gap-x-4">
+                        <div className="text-sm leading-6">
+                          <p className="font-semibold text-gray-900">
+                            {project.project && project.project.href && (
+                              <a
+                                href={project.project.href}
+                                target={"_blank"}
+                                rel={"noreferrer"}
+                              >
+                                <span className="absolute inset-0" />
+                                View the code
+                              </a>
+                            )}
+                          </p>
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 </article>
                 );

@@ -20,13 +20,12 @@ function translateColor(color: "light" | "dark", lightColor: string, darkColor: 
 
 export default function SectionLayout({id, children, heading, mode = "light"}: Props) {
 
-    // Light sections show the paper wall behind them; dark ones get a faint white wash.
-    const calcBgColor = translateColor(mode, "", "bg-white/40")
-    const calcColor = translateColor(mode, "text-zinc-700", "text-zinc-700")
+    const calcBgColor = translateColor(mode, "bg-white", "bg-gray-50")
+    const calcColor = translateColor(mode, "text-gray-600", "text-gray-600")
 
     return (
         <div id={id}
-             className={clsx("flex flex-col pb-24 justify-center", calcBgColor, calcColor)}>
+             className={clsx("flex flex-col pb-24 justify-center border-b border-gray-100", calcBgColor, calcColor)}>
 
             {heading &&
                 <p className="flex items-center justify-center py-12 text-center text-center text-base text-2xl font-extrabold uppercase tracking-wider">
