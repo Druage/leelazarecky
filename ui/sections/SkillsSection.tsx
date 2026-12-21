@@ -12,7 +12,7 @@ const SKILL_GROUPS: { name: string; icon: IconDefinition; skills: string[] }[] =
     {
         name: "Backend",
         icon: faServer,
-        skills: ["Java", "Kotlin", "Spring Boot", "Spring WebFlux", "Project Reactor", "R2DBC", "jOOQ", "MyBatis", "SQL",
+        skills: ["Java", "Kotlin", "Spring Boot", "Spring WebFlux", "Project Reactor", "R2DBC", "jOOQ", "SQL",
             "PostgreSQL", "OpenSearch", "Redis"],
     },
     {
