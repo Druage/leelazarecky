@@ -5,12 +5,24 @@ import imageEloTracker from "../../public/smash-bros/elo-tracker.png";
 import imageAuthquest from "../../public/authquest/authquest.png";
 import imageFCS from "../../public/fcs_256.png";
 import imagePeoplemover from "../../public/peoplemover_256.png";
+import imageMlcPortal from "../../public/mlc-portal.png";
 
 import Image from "next/legacy/image";
 import { useRouter } from "next/router";
 import Link from "next/link";
 
 const projects = [
+  {
+    title: "The MLC Portal",
+    slug: "mlc-portal",
+    description:
+      "The tools music rightsholders use to register, match, claim and export their works. I built the Individual Work Registration tool on a reusable step-tracked wizard that now powers 7 other guided flows, and the Songwriter Hub Matching Tool with a redesigned Match History.",
+    imageUrl: imageMlcPortal,
+    category: {
+      title: "React, TypeScript, Redux, Java, Spring Boot, PostgreSQL",
+      href: "https://www.themlc.com/",
+    },
+  },
   {
     title: "Ford Commercial Solutions",
     slug: "",
@@ -40,9 +52,9 @@ const projects = [
     title: "Phoenix, A Multi-System Video Game Emulator",
     slug: "phoenix",
     description:
-      "Phoenix is a Multi-System Emulation frontend that allows users to play all their favorite retro games on emulated consoles on their computer.",
+      "A multi-system emulation frontend for playing retro games on emulated consoles. I led the team building it as a multi-process C++/QML app with a 60 fps shared-memory OpenGL video pipeline, and worked with the RetroArch team to cut audio drift.",
     imageUrl: imagePhoenix,
-    category: { title: "C++, Qt, QML, Emulation", href: "http://phoenix.vg/" },
+    category: { title: "C++, Qt, QML, OpenGL, Emulation", href: "http://phoenix.vg/" },
     project: {
       href: "https://github.com/team-phoenix/Phoenix",
     },
@@ -51,7 +63,7 @@ const projects = [
     title: "RetroQuest",
     slug: "retroquest",
     description:
-      "A real-time web application that allows users to facilitate weekly team retrospectives, discussing what went well during the week and what needs improvement.",
+      "An open source, real-time retrospective tool built at FordLabs, for running weekly team retrospectives on what went well and what needs improvement.",
     imageUrl: imageRetroquest,
     category: {
       title: "Java, Spring Boot, Angular",
@@ -76,9 +88,9 @@ const projects = [
     title: "AuthQuest",
     slug: "authquest",
     description:
-      "An authorization and authentication server for users to use as a replacement for paid services such as Auth0 or Okta that follows the OAuth2 and OpenID specifications.",
+      "An inner-source OAuth2 and OpenID Connect server built at FordLabs, as a replacement for paid services such as Auth0 or Okta.",
     imageUrl: imageAuthquest,
-    category: { title: "Kotlin, Vue.js", href: "#" },
+    category: { title: "Kotlin, Spring Boot, Vue.js", href: "#" },
     project: {
       href: "",
     },

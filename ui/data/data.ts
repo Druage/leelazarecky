@@ -2,12 +2,31 @@ import {Project} from "../types/Project";
 
 export const PROJECTS: Project[] = [
     {
+        name: "The MLC Portal",
+        slug: "mlc-portal",
+        longName: "Music Rights Tools at The Music Licensing Collective",
+        description:
+            "is where music rightsholders register, match, claim and export their works. I built the Individual Work " +
+            "Registration tool on a reusable step-tracked wizard that now powers 7 other guided flows, including Bulk " +
+            "Registration, Catalog Transfer, the Overclaim Tool, the Catalog Tool and Songwriter Hub. I also built the " +
+            "Songwriter Hub Matching Tool and a redesigned Match History, and cut the worst-case works export from " +
+            "almost 3 days to 2 hours.",
+        image: {
+            src: "/mlc-portal.png",
+            height: 512,
+            width: 512,
+        },
+        githubLink: "",
+        tags: ["React", "TypeScript", "Redux", "Java", "Spring Boot", "Spring WebFlux", "PostgreSQL", "AWS"],
+    },
+    {
         name: "Phoenix",
         slug: "phoenix",
         longName: "A Multi-System Emulator",
         description:
-            "A Multi-System Emulation frontend that allows users to play all their favorite retro games on" +
-            " emulated consoles on their computer.",
+            "is a multi-system emulation frontend for playing retro games on emulated consoles. I led the team " +
+            "building it as a multi-process C++/QML app with a 60 fps shared-memory OpenGL video pipeline, and worked " +
+            "with the RetroArch team to cut audio drift by moving the emulator core to its own thread.",
         image: {
             src: "/phoenix-v2.png",
             height: 700,
@@ -22,7 +41,7 @@ export const PROJECTS: Project[] = [
         slug: "retroquest",
         longName: "A Remote Retrospective Tool",
         description:
-            "A real-time web application that allows users to facilitate weekly team retrospectives, discussing what went well during the week and what needs improvement.",
+            "is an open source, real-time retrospective tool built at FordLabs, for running weekly team retrospectives on what went well and what needs improvement.",
         image: {
             src: "/retroquest/retroquest-team-screen.png",
             height: 500,
@@ -61,8 +80,7 @@ export const PROJECTS: Project[] = [
         slug: "authquest",
         longName: "An OAuth2 and OpenID Server",
         description:
-            "An authorization and authentication server for users to use as a replacement for paid services such as Auth0 or Okta that follows" +
-            "the OAuth2 and OpenID specifications. ",
+            "is an inner-source OAuth2 and OpenID Connect server built at FordLabs in Kotlin and Spring Boot, as a replacement for paid services such as Auth0 or Okta.",
         image: {
             src: "/authquest/authquest-dashboard.png",
             height: 500,

@@ -16,7 +16,7 @@ function Layout({children, projectName, description, src, altImagesSrc}: Props) 
         <div>
             <Head>
                 <title>Lee Lazarecky - {projectName}</title>
-                <meta name="description" content={description}/>
+                <meta name="description" content={`${projectName ?? ""} ${description ?? ""}`.trim()}/>
                 <link rel="icon" href="/favicon.png"/>
             </Head>
             <section className={"p-12 max-w-[1300px] m-auto"}>
