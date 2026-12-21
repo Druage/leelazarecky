@@ -6,12 +6,20 @@ import {
   faInstagram,
   faLinkedin,
 } from "@fortawesome/free-brands-svg-icons";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 
 export default function FooterSection() {
   return (
     <footer className={"bg-zinc-900 px-4 pt-28 pb-28 text-gray-300"}>
       <NavBar />
       <div className={"flex justify-center gap-16"}>
+        <a
+          href={"mailto:leelazarecky@gmail.com"}
+          aria-label={"Email Lee Lazarecky"}>
+
+          <FontAwesomeIcon icon={faEnvelope} height={24} width={24} />
+
+        </a>
         <Link
           href={"https://github.com/druage"}
           target={"_blank"}

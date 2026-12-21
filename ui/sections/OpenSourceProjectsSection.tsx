@@ -8,7 +8,6 @@ import imagePeoplemover from "../../public/peoplemover_256.png";
 import imageMlcPortal from "../../public/mlc-portal.png";
 
 import Image from "next/legacy/image";
-import { useRouter } from "next/router";
 import Link from "next/link";
 
 const projects = [
@@ -31,7 +30,8 @@ const projects = [
     imageUrl: imageFCS,
     category: {
       title: "Vue.js, Typescript, MySQL",
-      href: "https://www.commercialsolutions.ford.com/",
+      // The product site (commercialsolutions.ford.com) no longer exists.
+      href: "",
     },
   },
   {
@@ -42,7 +42,8 @@ const projects = [
     imageUrl: imagePeoplemover,
     category: {
       title: "React, Typescript, Kotlin, Spring Boot, PostgreSQL",
-      href: "https://www.peoplemover.ford.com/",
+      // The product site (peoplemover.ford.com) no longer exists; the code is still public.
+      href: "https://github.com/FordLabs/peoplemover",
     },
     project: {
       href: "https://github.com/FordLabs/peoplemover"
@@ -79,7 +80,7 @@ const projects = [
     description:
       "Playing Smash Bros. Ultimate during a work break can be fun and a good way to de-stress from the work day. This application helps keep track of custom rule-sets.",
     imageUrl: imageEloTracker,
-    category: { title: "Java, Spring Boot, React", href: "#" },
+    category: { title: "Java, Spring Boot, React", href: "" },
     project: {
       href: "",
     },
@@ -90,7 +91,7 @@ const projects = [
     description:
       "An inner-source OAuth2 and OpenID Connect server built at FordLabs, as a replacement for paid services such as Auth0 or Okta.",
     imageUrl: imageAuthquest,
-    category: { title: "Kotlin, Spring Boot, Vue.js", href: "#" },
+    category: { title: "Kotlin, Spring Boot, Vue.js", href: "" },
     project: {
       href: "",
     },
@@ -98,9 +99,13 @@ const projects = [
   // More posts...
 ];
 
-export default function OpenSourceProjectsSection() {
-  const router = useRouter();
+// Where a project's image and title lead: its own page, else its external site, else nowhere.
+function projectHref(project: (typeof projects)[number]): string {
+  if (project.slug) return `/project/${project.slug}`;
+  return project.category.href;
+}
 
+export default function OpenSourceProjectsSection() {
   return (
     <SectionLayout id={"project-highlights"} heading={""} mode={"light"}>
       <div className="bg-white py-24 sm:py-32">
@@ -113,51 +118,58 @@ export default function OpenSourceProjectsSection() {
               A few prominent projects that I am proud to have been a part of.
             </p>
             <div className="mt-16 space-y-20 lg:mt-20 lg:space-y-20">
-              {projects.map((project) => (
+              {projects.map((project) => {
+                const href = projectHref(project);
+                const image = (
+                  <>
+                    <Image
+                      layout={"fill"}
+                      src={project.imageUrl}
+                      alt={`${project.title} screenshot`}
+                      className="absolute inset-0 h-full w-full rounded-2xl bg-gray-50 object-cover"
+                    />
+                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
+                  </>
+                );
+                const imageClass = "relative block aspect-square w-56 lg:w-64 lg:shrink-0";
+                const chipClass = "relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600";
+
+                return (
                 <article
                   key={project.title}
                   className="relative isolate flex flex-col gap-8 lg:flex-row"
                 >
-                  <div
-                    className="relative aspect-square w-56 cursor-pointer lg:w-64 lg:shrink-0"
-                    onClick={() => {
-                      if (project.slug) {
-                        router.push(`/project/${project.slug}`).then();
-                      } else {
-                        router.push(project.category.href).then();
-                      }
-                    }}
-                  >
-                    <Image
-                      layout={"fill"}
-                      src={project.imageUrl}
-                      alt={`${project.slug}-project-image`}
-                      className="absolute inset-0 h-full w-full rounded-2xl bg-gray-50 object-cover"
-                    />
-                    <div className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
-                  </div>
+                  {href ? (
+                    <Link href={href} className={imageClass} tabIndex={-1} aria-hidden="true">
+                      {image}
+                    </Link>
+                  ) : (
+                    <div className={imageClass}>{image}</div>
+                  )}
                   <div>
                     <div className="flex items-center gap-x-4 text-xs">
-                      <a
-                        href={project.category.href}
-                        className="relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600 hover:bg-gray-100"
-                      >
-                        {project.category.title}
-                      </a>
+                      {project.category.href ? (
+                        <a
+                          href={project.category.href}
+                          target={"_blank"}
+                          rel={"noreferrer"}
+                          className={`${chipClass} hover:bg-gray-100`}
+                        >
+                          {project.category.title}
+                        </a>
+                      ) : (
+                        <span className={chipClass}>{project.category.title}</span>
+                      )}
                     </div>
                     <div className="group relative max-w-xl">
-                      <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900 group-hover:text-gray-600">
-                        <Link
-                          href={
-                            project.slug
-                              ? `/project/${project.slug}`
-                              : project.category.href
-                          }
-                          legacyBehavior>
-                          <span className={"cursor-pointer"}>
+                      <h3 className="mt-3 text-lg font-semibold leading-6 text-gray-900">
+                        {href ? (
+                          <Link href={href} className="hover:text-gray-600">
                             {project.title}
-                          </span>
-                        </Link>
+                          </Link>
+                        ) : (
+                          project.title
+                        )}
                       </h3>
                       <p className="mt-5 text-sm leading-6 text-gray-600">
                         {project.description}
@@ -183,7 +195,8 @@ export default function OpenSourceProjectsSection() {
                     </div>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

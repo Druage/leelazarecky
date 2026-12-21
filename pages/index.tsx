@@ -3,18 +3,19 @@ import AboutSection from "../ui/sections/AboutSection";
 import OpenSourceProjectsSection from "../ui/sections/OpenSourceProjectsSection";
 import FooterSection from "../ui/sections/FooterSection";
 import SkillsSection from "../ui/sections/SkillsSection";
-import Head from "next/head";
+import PageMeta, {SITE_DESCRIPTION} from "../ui/components/PageMeta";
 import OverviewSection from "../ui/sections/OverviewSection";
 
 const Home: NextPage = () => {
     return (
         <div id={"about"}>
 
-            <Head>
-                <title>Lee Lazarecky</title>
-                <meta name="description" content="A portfolio for Lee Lazarecky"/>
-                <link rel="icon" href="/favicon.png"/>
-            </Head>
+            <PageMeta
+                title={"Lee Lazarecky"}
+                description={SITE_DESCRIPTION}
+                path={"/"}
+                image={"/profile_image.jpg"}
+            />
 
             <AboutSection/>
 

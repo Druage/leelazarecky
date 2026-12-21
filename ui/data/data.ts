@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
         slug: "smash-elo-tracker",
         longName: "Super Smash Bros. Tourney Ranking",
         description:
-            "Playing Smash Bros. Ultimate during a work break can be fun and a good way to de-stress from the work day.",
+            "is a ranking tracker for Super Smash Bros. Ultimate games played on work breaks, including custom rule-sets.",
         image: {
             src: "/smash-bros/elo-tracker-main.png",
             height: 500,

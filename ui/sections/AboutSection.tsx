@@ -6,6 +6,7 @@ import {
   faInstagram,
   faLinkedin,
 } from "@fortawesome/free-brands-svg-icons";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import SectionLayout from "../layouts/SectionLayout";
 import NavBar from "../components/NavBar";
 
@@ -35,7 +36,20 @@ export default function AboutSection() {
             Software developer, moonlight designer, and open source advocate.
           </h1>
 
-          <div className={"badgeContainer mt-4 flex justify-items-start gap-4"}>
+          <div className={"badgeContainer mt-4 flex flex-wrap justify-items-start gap-4"}>
+            <a
+              href={"mailto:leelazarecky@gmail.com"}
+              className="inline-flex items-center rounded-full bg-zinc-800 px-3 py-0.5 text-sm font-medium text-white hover:underline"
+              aria-label={"Email Lee Lazarecky"}>
+
+              <FontAwesomeIcon
+                icon={faEnvelope}
+                height={16}
+                width={16}
+                className={"mr-1"}
+              />Email
+            </a>
+
             <Link
               href={"https://github.com/druage"}
               target={"_blank"}

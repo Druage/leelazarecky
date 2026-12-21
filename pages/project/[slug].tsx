@@ -1,7 +1,8 @@
 import Image from "next/legacy/image"
-import {useRouter} from "next/router";
+import type {GetStaticPaths, GetStaticProps} from "next";
 import {PROJECTS} from "../../ui/data/data";
-import Head from "next/head";
+import {Project as ProjectData} from "../../ui/types/Project";
+import PageMeta from "../../ui/components/PageMeta";
 
 interface Props {
     children?: JSX.Element | JSX.Element[];
@@ -9,16 +10,18 @@ interface Props {
     description?: string;
     src?: string;
     altImagesSrc?: string[];
+    slug: string;
 }
 
-function Layout({children, projectName, description, src, altImagesSrc}: Props) {
+function Layout({children, projectName, description, src, altImagesSrc, slug}: Props) {
     return (
         <div>
-            <Head>
-                <title>Lee Lazarecky - {projectName}</title>
-                <meta name="description" content={`${projectName ?? ""} ${description ?? ""}`.trim()}/>
-                <link rel="icon" href="/favicon.png"/>
-            </Head>
+            <PageMeta
+                title={`Lee Lazarecky - ${projectName}`}
+                description={`${projectName} ${description}`}
+                path={`/project/${slug}`}
+                image={src ?? "/profile_image.jpg"}
+            />
             <section className={"p-12 max-w-[1300px] m-auto"}>
 
                 <div className="relative py-16 bg-white overflow-hidden">
@@ -149,20 +152,26 @@ function Layout({children, projectName, description, src, altImagesSrc}: Props) 
     )
 }
 
-export default function Project() {
+// Build one static page per project, with its text in the HTML, so search engines and link previews see it.
+export const getStaticPaths: GetStaticPaths = () => ({
+    paths: PROJECTS.map(project => ({params: {slug: project.slug}})),
+    fallback: false,
+});
 
-    const router = useRouter()
-    const {slug} = router.query
+export const getStaticProps: GetStaticProps<{ project: ProjectData }> = ({params}) => {
+    const project = PROJECTS.find(project => project.slug === params?.slug);
+    // JSON round trip drops undefined fields (such as a missing altImages), which Next.js cannot serialize.
+    return project ? {props: {project: JSON.parse(JSON.stringify(project))}} : {notFound: true};
+};
 
-    const project = PROJECTS.find(project => project.slug === slug);
-
+export default function Project({project}: { project: ProjectData }) {
     return (
-        <Layout projectName={project?.name}
-                description={project?.description}
-                src={project?.image.src}
-                altImagesSrc={project?.altImages}
+        <Layout projectName={project.name}
+                description={project.description}
+                src={project.image.src}
+                altImagesSrc={project.altImages}
+                slug={project.slug}
         >
-
         </Layout>
     )
 }
