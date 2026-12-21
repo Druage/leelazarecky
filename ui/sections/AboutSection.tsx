@@ -81,16 +81,25 @@ export default function AboutSection() {
 
           <div className={"w-full py-8"}>
             <p>
-              I am a{" "}
+              I&apos;m a{" "}
               <span
                 className={
                   "decoration- underline decoration-black decoration-1"
                 }
               >
-                Full-Stack Software Developer
+                Senior Full-Stack Software Engineer
               </span>{" "}
-              based in Ann Arbor, MI. I love creating software and being able to
-              make it useful to people; I just love learning everything new!
+              based in Ann Arbor, MI, with a strong front-end focus and 9 years
+              in React/TypeScript and Java/Spring Boot. I&apos;m also a U.S. Air
+              Force veteran.
+            </p>
+
+            <br />
+
+            <p>
+              At The Music Licensing Collective, I build music-rights tools end
+              to end, from React UIs to Spring APIs and Postgres performance
+              tuning.
             </p>
 
             <br />

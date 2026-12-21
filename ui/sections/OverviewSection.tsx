@@ -19,7 +19,8 @@ export default function OverviewSection() {
 
                     <div className={"flex flex-col items-center justify-center gap-16"}>
 
-                        {Skill(`${new Date().getFullYear() - 2017}+ Years`, "Full-Stack Experience")}
+                        {/* A fixed figure, as on the résumé: computing it from the current year made the prerendered page and the browser disagree. */}
+                        {Skill("9+ Years", "Full-Stack Experience")}
 
                         {Skill("4+ Years",
                             <>

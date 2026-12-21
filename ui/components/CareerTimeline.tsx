@@ -1,6 +1,5 @@
 import { Button } from "./Button";
 import Image from "next/legacy/image";
-import logoValeo from "../images/logos/valeo.png";
 import logoAirforce from "../images/logos/airforce.png";
 import logoRedHat from "../images/logos/redhat.png";
 import logoFordLabs from "../images/logos/fordlabs.png";
@@ -53,47 +52,59 @@ function BriefcaseIcon(props: any) {
     )
 }
 
+type RoleDate = { label: string; dateTime?: string };
+
+type Role = {
+    company: string;
+    title: string;
+    logo?: any;
+    start: RoleDate;
+    end: RoleDate;
+};
+
+// Keep in step with the résumé (public/LeeLazarecky_Resume.pdf).
+const resume: Role[] = [
+    {
+        company: 'The Music Licensing Collective',
+        title: 'Senior Software Engineer',
+        start: { label: 'Jul 2023', dateTime: '2023-07' },
+        end: { label: 'Present' },
+    },
+    {
+        company: 'Red Hat',
+        title: 'Senior Software Engineer',
+        logo: logoRedHat,
+        start: { label: 'Jan 2023', dateTime: '2023-01' },
+        end: { label: 'Mar 2023', dateTime: '2023-03' },
+    },
+    {
+        company: 'FordLabs (Ford Motor Company)',
+        title: 'Full-Stack Software Engineer',
+        logo: logoFordLabs,
+        start: { label: 'Sep 2017', dateTime: '2017-09' },
+        end: { label: 'Jan 2023', dateTime: '2023-01' },
+    },
+    {
+        company: 'Higher Grounds (non-profit)',
+        title: 'Volunteer Full-Stack Engineer',
+        logo: logoHighergrounds,
+        start: { label: 'Sep 2020', dateTime: '2020-09' },
+        end: { label: 'May 2021', dateTime: '2021-05' },
+    },
+    {
+        company: 'U.S. Air Force',
+        title: 'Aircraft Armament Systems Journeyman',
+        logo: logoAirforce,
+        start: { label: 'Aug 2009', dateTime: '2009-08' },
+        end: { label: 'Feb 2016', dateTime: '2016-02' },
+    },
+]
+
+function RoleTime({ date }: { date: RoleDate }) {
+    return date.dateTime ? <time dateTime={date.dateTime}>{date.label}</time> : <span>{date.label}</span>
+}
+
 export function CareerTimeline() {
-    let resume: any[] = [
-        {
-            company: 'Red Hat',
-            title: 'Senior Software Engineer',
-            logo: logoRedHat,
-            start: '2023',
-            end: {
-                label: 'Present',
-                dateTime: new Date().getFullYear(),
-            },
-        },
-        {
-            company: 'FordLabs',
-            title: 'Full-Stack Software Engineer',
-            logo: logoFordLabs,
-            start: '2017',
-            end: '2023',
-        },
-        {
-            company: 'Higher Grounds, Non-Profit',
-            title: 'Full-Stack Software Engineer',
-            logo: logoHighergrounds,
-            start: '2020',
-            end: '2021',
-        },
-        {
-            company: 'Valeo',
-            title: 'Research and Hardware Engineer Co-Op',
-            logo: logoValeo,
-            start: '2016',
-            end: '2017',
-        },
-        {
-            company: 'United State Air Force',
-            title: 'Aircraft Armament Systems Journeyman',
-            logo: logoAirforce,
-            start: '2009',
-            end: '2016',
-        },
-    ]
 
     return (
         <div className="rounded-2xl border p-6 border-zinc-700/40 mx-4 md:mx-0">
@@ -105,7 +116,9 @@ export function CareerTimeline() {
                 {resume.map(role => (
                     <li key={role.company} className="flex gap-4">
                         <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center">
-                            <Image src={role.logo} alt="" className={"h-7 w-7"} unoptimized />
+                            {role.logo
+                                ? <Image src={role.logo} alt="" className={"h-7 w-7"} unoptimized />
+                                : <BriefcaseIcon className="h-7 w-7" />}
                         </div>
                         <dl className="flex flex-auto flex-wrap gap-x-2">
                             <dt className="sr-only">Company</dt>
@@ -119,17 +132,11 @@ export function CareerTimeline() {
                             <dt className="sr-only">Date</dt>
                             <dd
                                 className="ml-auto text-xs text-zinc-500"
-                                aria-label={`${role.start.label ?? role.start} until ${
-                                    role.end.label ?? role.end
-                                }`}
+                                aria-label={`${role.start.label} until ${role.end.label}`}
                             >
-                                <time dateTime={role.start.dateTime ?? role.start}>
-                                    {role.start.label ?? role.start}
-                                </time>{' '}
+                                <RoleTime date={role.start} />{' '}
                                 <span aria-hidden="true">—</span>{' '}
-                                <time dateTime={role.end.dateTime ?? role.end}>
-                                    {role.end.label ?? role.end}
-                                </time>
+                                <RoleTime date={role.end} />
                             </dd>
                         </dl>
                     </li>
