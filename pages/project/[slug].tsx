@@ -2,19 +2,20 @@ import Image from "next/image"
 import type {GetStaticPaths, GetStaticProps} from "next";
 import type {ReactNode} from "react";
 import {PROJECTS} from "../../ui/data/data";
-import {Project as ProjectData} from "../../ui/types/Project";
+import {Project as ProjectData, ProjectImage} from "../../ui/types/Project";
 import PageMeta from "../../ui/components/PageMeta";
 
 interface Props {
     children?: ReactNode;
     projectName?: string;
     description?: string;
-    src?: string;
-    altImagesSrc?: string[];
+    image?: ProjectImage;
+    altImages?: ProjectImage[];
     slug: string;
 }
 
-function Layout({children, projectName, description, src, altImagesSrc, slug}: Props) {
+function Layout({children, projectName, description, image, altImages, slug}: Props) {
+    const src = image?.src;
     return (
         <div>
             <PageMeta
@@ -112,11 +113,11 @@ function Layout({children, projectName, description, src, altImagesSrc, slug}: P
                             </p>
                         </div>
                         <div className="mt-6 prose prose-indigo prose-lg text-gray-500 mx-auto">
-                            {src && <figure>
+                            {image && <figure>
                                 <Image
                                     className="aspect-[1310/873] w-full rounded-lg object-contain"
-                                    src={src}
-                                    alt={`${projectName} screenshot`}
+                                    src={image.src}
+                                    alt={image.alt}
                                     width={1310}
                                     height={873}
                                     priority={true}
@@ -126,11 +127,11 @@ function Layout({children, projectName, description, src, altImagesSrc, slug}: P
                                 {/*</figcaption>*/}
                             </figure>}
 
-                            {altImagesSrc && altImagesSrc.map(it => <figure key={it}>
+                            {altImages && altImages.map(it => <figure key={it.src}>
                                 <Image
                                     className="aspect-[1310/873] w-full rounded-lg object-contain"
-                                    src={it}
-                                    alt={`${projectName} screenshot`}
+                                    src={it.src}
+                                    alt={it.alt}
                                     width={1310}
                                     height={873}
                                 />
@@ -167,8 +168,8 @@ export default function Project({project}: { project: ProjectData }) {
     return (
         <Layout projectName={project.name}
                 description={project.description}
-                src={project.image.src}
-                altImagesSrc={project.altImages}
+                image={project.image}
+                altImages={project.altImages}
                 slug={project.slug}
         >
         </Layout>
