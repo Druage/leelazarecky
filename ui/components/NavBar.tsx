@@ -15,6 +15,9 @@ export default function NavBar() {
             <Link href={"#experience"} className={"hover:text-blue-500 hover:underline"}>
                 Experience
             </Link>
+            <Link href={"#skills"} className={"hover:text-blue-500 hover:underline"}>
+                Skills
+            </Link>
             <Link
                 href={"#project-highlights"}
                 className={"hover:text-blue-500 hover:underline"}>

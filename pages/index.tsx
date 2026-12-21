@@ -20,9 +20,9 @@ const Home: NextPage = () => {
             <AboutSection/>
 
             <main className={"w-full border-gray-100"}>
-                {/*<SkillsSection/>*/}
-
                 <OverviewSection/>
+
+                <SkillsSection/>
 
                 <OpenSourceProjectsSection/>
 

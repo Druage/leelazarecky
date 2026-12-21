@@ -33,7 +33,7 @@ export default function AboutSection() {
 
         <div className={"w-full px-4 md:w-[500px] md:px-0"}>
           <h1 className={"mb-4 block text-4xl font-extrabold"}>
-            Software developer, moonlight designer, and open source advocate.
+            Senior full-stack engineer, moonlight designer, and Air Force veteran.
           </h1>
 
           <div className={"badgeContainer mt-4 flex flex-wrap justify-items-start gap-4"}>

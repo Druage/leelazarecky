@@ -17,22 +17,29 @@ export default function OverviewSection() {
 
                 <div className={"flex flex-col w-full justify-center items-center md:flex-row gap-24 pt-20"}>
 
-                    <div className={"flex flex-col items-center justify-center gap-16"}>
+                    <div className={"flex flex-col items-center justify-center gap-10"}>
 
-                        {/* A fixed figure, as on the résumé: computing it from the current year made the prerendered page and the browser disagree. */}
+                        {/* Fixed figures, as on the résumé: computing them from the current year made the prerendered page and the browser disagree. */}
                         {Skill("9+ Years", "Full-Stack Experience")}
 
-                        {Skill("4+ Years",
+                        {Skill("6+ Years",
                             <>
-                                <span>C++ Emulation</span>
-                                <pre><span>Programming Experience</span></pre>
+                                <span className={"block"}>U.S. Air Force</span>
+                                <span className={"block"}>Aircraft Armament Systems</span>
+                            </>
+                        )}
+
+                        {Skill("9 Years",
+                            <>
+                                <span className={"block"}>Leading Phoenix,</span>
+                                <span className={"block"}>a C++ emulator</span>
                             </>
                         )}
 
                         {Skill("10+ Years",
                             <>
-                                <span>Masters League</span>
-                                <pre><span>Starcraft II Player</span></pre>
+                                <span className={"block"}>Masters League</span>
+                                <span className={"block"}>StarCraft II Player</span>
                             </>
                         )}
 
