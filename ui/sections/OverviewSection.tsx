@@ -30,7 +30,7 @@ export default function OverviewSection() {
                             </>
                         )}
 
-                        {Skill("9 Years",
+                        {Skill("8+ Years",
                             <>
                                 <span className={"block"}>Leading Phoenix,</span>
                                 <span className={"block"}>a C++ emulator</span>
