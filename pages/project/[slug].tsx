@@ -1,11 +1,12 @@
-import Image from "next/legacy/image"
+import Image from "next/image"
 import type {GetStaticPaths, GetStaticProps} from "next";
+import type {ReactNode} from "react";
 import {PROJECTS} from "../../ui/data/data";
 import {Project as ProjectData} from "../../ui/types/Project";
 import PageMeta from "../../ui/components/PageMeta";
 
 interface Props {
-    children?: JSX.Element | JSX.Element[];
+    children?: ReactNode;
     projectName?: string;
     description?: string;
     src?: string;
@@ -113,11 +114,10 @@ function Layout({children, projectName, description, src, altImagesSrc, slug}: P
                         <div className="mt-6 prose prose-indigo prose-lg text-gray-500 mx-auto">
                             {src && <figure>
                                 <Image
-                                    className="w-full rounded-lg"
+                                    className="aspect-[1310/873] w-full rounded-lg object-contain"
                                     src={src}
-                                    alt=""
+                                    alt={`${projectName} screenshot`}
                                     width={1310}
-                                    objectFit={"contain"}
                                     height={873}
                                     priority={true}
                                 />
@@ -128,11 +128,10 @@ function Layout({children, projectName, description, src, altImagesSrc, slug}: P
 
                             {altImagesSrc && altImagesSrc.map(it => <figure key={it}>
                                 <Image
-                                    className="w-full rounded-lg"
+                                    className="aspect-[1310/873] w-full rounded-lg object-contain"
                                     src={it}
-                                    alt=""
+                                    alt={`${projectName} screenshot`}
                                     width={1310}
-                                    objectFit={"contain"}
                                     height={873}
                                 />
                                 {/*<figcaption>Depicted is the main application screen when starting the application with no*/}

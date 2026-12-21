@@ -1,7 +1,8 @@
 import SectionLayout from "../layouts/SectionLayout";
 import {CareerTimeline} from "../components/CareerTimeline";
+import type {ReactNode} from "react";
 
-function Skill(heading: string, subHeading: string | JSX.Element | JSX.Element[]) {
+function Skill(heading: string, subHeading: ReactNode) {
     return (
         <div className={"p-2 text-center"}>
             <h1 className={"font-extrabold mb-3 text-2xl"}>{heading}</h1>

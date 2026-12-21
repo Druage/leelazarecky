@@ -1,4 +1,4 @@
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -23,11 +23,11 @@ export default function AboutSection() {
         >
           <Image
             src={"/profile_image_410.png"}
-            alt="portfolio-profile-image"
-            objectFit="fill"
-            layout={"fill"}
+            alt="Photo of Lee Lazarecky"
+            fill
+            sizes="(min-width: 768px) 420px, 120px"
             priority={true}
-            className={"rounded-3xl"}
+            className={"rounded-3xl object-fill"}
           />
         </div>
 

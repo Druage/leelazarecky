@@ -1,8 +1,9 @@
 import clsx from "clsx";
+import type {ReactNode} from "react";
 
 interface Props {
     id?: string;
-    children: JSX.Element | JSX.Element[];
+    children: ReactNode;
     heading?: string;
     mode?: "light" | "dark";
 }

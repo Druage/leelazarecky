@@ -7,7 +7,7 @@ import imageFCS from "../../public/fcs_256.png";
 import imagePeoplemover from "../../public/peoplemover_256.png";
 import imageMlcPortal from "../../public/mlc-portal.png";
 
-import Image from "next/legacy/image";
+import Image from "next/image";
 import Link from "next/link";
 
 const projects = [
@@ -123,7 +123,8 @@ export default function OpenSourceProjectsSection() {
                 const image = (
                   <>
                     <Image
-                      layout={"fill"}
+                      fill
+                      sizes="(min-width: 1024px) 256px, 224px"
                       src={project.imageUrl}
                       alt={`${project.title} screenshot`}
                       className="absolute inset-0 h-full w-full rounded-2xl bg-gray-50 object-cover"

@@ -1,35 +1,13 @@
 import { Button } from "./Button";
-import Image from "next/legacy/image";
+import Image, { type StaticImageData } from "next/image";
+import type { SVGProps } from "react";
 import logoAirforce from "../images/logos/airforce.png";
 import logoRedHat from "../images/logos/redhat.png";
 import logoFordLabs from "../images/logos/fordlabs.png";
 import logoHighergrounds from "../images/logos/highgrounds.jpg";
 import { ArrowDownIcon } from "./ArrowDownIcon";
 
-function MailIcon(props: any) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path
-        d="M2.75 7.75a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H5.75a3 3 0 0 1-3-3v-8.5Z"
-        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
-      />
-      <path
-        d="m4 6 6.024 5.479a2.915 2.915 0 0 0 3.952 0L20 6"
-        className="stroke-zinc-400 dark:stroke-zinc-500"
-      />
-    </svg>
-  );
-}
-
-function BriefcaseIcon(props: any) {
+function BriefcaseIcon(props: SVGProps<SVGSVGElement>) {
     return (
         <svg
             viewBox="0 0 24 24"
@@ -57,7 +35,7 @@ type RoleDate = { label: string; dateTime?: string };
 type Role = {
     company: string;
     title: string;
-    logo?: any;
+    logo?: StaticImageData;
     start: RoleDate;
     end: RoleDate;
 };
@@ -117,7 +95,7 @@ export function CareerTimeline() {
                     <li key={role.company} className="flex gap-4">
                         <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center">
                             {role.logo
-                                ? <Image src={role.logo} alt="" className={"h-7 w-7"} unoptimized />
+                                ? <Image src={role.logo} alt="" className={"h-auto w-10"} unoptimized />
                                 : <BriefcaseIcon className="h-7 w-7" />}
                         </div>
                         <dl className="flex flex-auto flex-wrap gap-x-2">
