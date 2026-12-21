@@ -22,7 +22,7 @@ function Layout({children, projectName, description, image, altImages, slug}: Pr
                 title={`Lee Lazarecky - ${projectName}`}
                 description={`${projectName} ${description}`}
                 path={`/project/${slug}`}
-                image={src ?? "/profile_image.jpg"}
+                image={src ?? "/profile.jpg"}
             />
             <section className={"p-12 max-w-[1300px] m-auto"}>
 

@@ -14,7 +14,7 @@ const Home: NextPage = () => {
                 title={"Lee Lazarecky"}
                 description={SITE_DESCRIPTION}
                 path={"/"}
-                image={"/profile_image.jpg"}
+                image={"/profile.jpg"}
             />
 
             <AboutSection/>

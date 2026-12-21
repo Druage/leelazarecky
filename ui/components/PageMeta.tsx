@@ -11,7 +11,7 @@ interface Props {
     description: string;
     // Path on this site, e.g. "/project/phoenix".
     path: string;
-    // Path of an image in public/, e.g. "/profile_image.jpg".
+    // Path of an image in public/, e.g. "/profile.jpg".
     image: string;
 }
 
@@ -23,7 +23,9 @@ export default function PageMeta({title, description, path, image}: Props) {
         <Head>
             <title>{title}</title>
             <meta name="description" content={description}/>
-            <link rel="icon" href="/favicon.png"/>
+            <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=2"/>
+            <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"/>
+            <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
             <link rel="canonical" href={url}/>
             <meta property="og:type" content="website"/>
             <meta property="og:site_name" content="Lee Lazarecky"/>

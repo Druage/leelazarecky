@@ -22,7 +22,7 @@ export default function AboutSection() {
           }
         >
           <Image
-            src={"/profile_image_410.png"}
+            src={"/profile.jpg"}
             alt="Photo of Lee Lazarecky"
             fill
             sizes="(min-width: 768px) 420px, 120px"
