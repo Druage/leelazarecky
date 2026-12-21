@@ -13,8 +13,8 @@ export const PROJECTS: Project[] = [
             "almost 3 days to 2 hours.",
         image: {
             src: "/mlc-portal.png",
-            height: 512,
-            width: 512,
+            height: 756,
+            width: 756,
         },
         githubLink: "",
         tags: ["React", "TypeScript", "Redux", "Java", "Spring Boot", "Spring WebFlux", "PostgreSQL", "AWS"],
